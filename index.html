@@ -1,0 +1,278 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{font-family:'Tajawal',sans-serif;direction:rtl;background:#fdf9f4;color:#2c2118;min-height:100vh;position:relative;overflow:hidden}
+canvas.pc{position:absolute;inset:0;pointer-events:none;z-index:0}
+.fh{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.fheart{position:absolute;bottom:-30px;opacity:0;font-size:14px;animation:floatUp linear infinite}
+@keyframes floatUp{0%{opacity:0;transform:translateY(0) rotate(0deg)}10%{opacity:0.7}80%{opacity:0.3}100%{opacity:0;transform:translateY(-110vh) rotate(360deg)}}
+.page{position:relative;z-index:2;display:none;flex-direction:column;align-items:center;padding:40px 24px;min-height:100vh;justify-content:center;text-align:center}
+.page.active{display:flex}
+.rose{color:#b07a8a}
+.silver{color:#7a8a96}
+.orn{font-family:'Amiri',serif;font-size:24px;color:#b07a8a;letter-spacing:6px;margin-bottom:8px;opacity:0.8}
+.div{display:flex;align-items:center;gap:10px;margin:16px auto;width:80%;max-width:300px}
+.dl{flex:1;height:0.5px;background:#c9a0b040}
+.dg{width:7px;height:7px;background:#b07a8a;transform:rotate(45deg);flex-shrink:0}
+.env-scene{position:relative;margin-bottom:28px;cursor:pointer}
+.env-svg{transition:transform 0.3s}
+.env-scene:hover .env-svg{transform:scale(1.04)}
+.tap{font-size:13px;color:#b07a8a;margin-top:10px;animation:ph 2s infinite}
+@keyframes ph{0%,100%{opacity:0.4}50%{opacity:1}}
+.main-title{font-family:'Amiri',serif;font-size:clamp(1.8rem,7vw,2.8rem);font-weight:700;line-height:1.35;color:#2c2118;margin-bottom:6px}
+.main-title span{color:#b07a8a}
+.couple{font-family:'Amiri',serif;font-size:clamp(1.5rem,6vw,2.6rem);font-weight:700;color:#7a5c6a;margin:10px 0;letter-spacing:1px}
+.amp{font-size:clamp(1rem,4vw,1.6rem);color:#b07a8a;margin:0 10px;font-style:italic}
+.sub{font-size:14px;color:#7a6a5a;line-height:1.9;margin:10px 0;font-weight:400}
+.obtn{background:#b07a8a;color:#fff;border:none;border-radius:50px;padding:13px 34px;font-size:15px;font-weight:700;font-family:'Tajawal',sans-serif;cursor:pointer;margin-top:20px;transition:opacity 0.2s,transform 0.2s}
+.obtn:hover{opacity:0.85;transform:translateY(-2px)}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:420px;margin:18px 0}
+.icard{background:#fff;border:0.5px solid #e8d5d8;border-radius:14px;padding:16px 12px;box-shadow:0 1px 8px rgba(176,122,138,0.07)}
+.iico{font-size:20px;margin-bottom:6px}
+.ilbl{font-size:11px;color:#b07a8a;margin-bottom:4px;letter-spacing:1px}
+.ival{font-size:14px;font-weight:700;color:#2c2118;line-height:1.4}
+.ival small{font-size:12px;color:#9a8a7a;font-weight:400}
+.rsvp-sec{width:100%;max-width:400px;margin-top:8px}
+.rt{font-family:'Amiri',serif;font-size:20px;color:#7a5c6a;margin-bottom:14px}
+.rb{display:flex;gap:10px;justify-content:center;margin-bottom:18px}
+.rbtn{flex:1;padding:12px;border-radius:12px;border:1px solid #e0c8cc;background:#fff;color:#2c2118;font-family:'Tajawal',sans-serif;font-size:14px;cursor:pointer;transition:all 0.2s}
+.rbtn:hover,.rbtn.sel{background:#b07a8a;color:#fff;font-weight:700;border-color:#b07a8a}
+.ninp{width:100%;background:#fff;border:0.5px solid #e0c8cc;border-radius:12px;padding:12px 16px;color:#2c2118;font-family:'Tajawal',sans-serif;font-size:14px;direction:rtl;margin-bottom:10px;outline:none}
+.ninp:focus{border-color:#b07a8a}
+.ninp::placeholder{color:#c0a8a8}
+.sbtn{width:100%;background:#b07a8a;color:#fff;border:none;border-radius:12px;padding:13px;font-size:15px;font-weight:800;font-family:'Tajawal',sans-serif;cursor:pointer;transition:opacity 0.2s}
+.sbtn:hover{opacity:0.87}
+.ta{display:none;flex-direction:column;align-items:center;gap:10px;padding:24px 0}
+.ta.show{display:flex}
+.tico{font-size:48px;animation:pop 0.4s ease}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.15)}100%{transform:scale(1)}}
+.ttx{font-family:'Amiri',serif;font-size:20px;color:#7a5c6a}
+.tsb{font-size:13px;color:#9a8a7a}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:24px}
+.dot{width:7px;height:7px;border-radius:50%;background:#e0c8cc;cursor:pointer;transition:background 0.2s}
+.dot.active{background:#b07a8a}
+.lmap{width:100%;max-width:420px;border:0.5px solid #e8d5d8;border-radius:14px;overflow:hidden;margin:14px 0;height:150px;background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;cursor:pointer;transition:border-color 0.2s;box-shadow:0 1px 8px rgba(176,122,138,0.07)}
+.lmap:hover{border-color:#b07a8a}
+.crow{display:flex;gap:12px;justify-content:center;margin:14px 0}
+.cbox{background:#fff;border:0.5px solid #e8d5d8;border-radius:12px;padding:12px 14px;min-width:68px;box-shadow:0 1px 8px rgba(176,122,138,0.06)}
+.cnum{font-size:26px;font-weight:800;color:#b07a8a;display:block;font-variant-numeric:tabular-nums}
+.clbl{font-size:10px;color:#9a8a7a;letter-spacing:1px}
+.art2{width:160px;height:160px;margin-bottom:14px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fi{animation:fadeUp 0.6s ease both}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}
+.families{font-size:13px;color:#9a8a7a;line-height:2;margin-top:6px}
+.families strong{color:#7a5c6a;font-weight:600}
+</style>
+
+<div class="wrap" id="app">
+  <canvas class="pc" id="pc"></canvas>
+  <div class="fh" id="fh"></div>
+
+  <!-- PAGE 1 -->
+  <div class="page active" id="page1">
+    <div class="orn fi">﷽</div>
+    <div class="div fi d1"><div class="dl"></div><div class="dg"></div><div class="dl"></div></div>
+    <div class="env-scene fi d2" onclick="openEnv()">
+      <svg class="env-svg" width="200" height="140" viewBox="0 0 200 140">
+        <rect x="4" y="30" width="192" height="108" rx="8" fill="#fdf5f7" stroke="#c9a0b0" stroke-width="0.8"/>
+        <path d="M4 38 L100 88 L196 38" fill="none" stroke="#c9a0b0" stroke-width="0.6" opacity="0.5"/>
+        <path d="M4 30 L100 75 L196 30" fill="#f9eff2" stroke="#c9a0b0" stroke-width="0.8"/>
+        <circle cx="100" cy="60" r="16" fill="#f5e8ec" stroke="#b07a8a" stroke-width="0.8"/>
+        <text x="100" y="65" text-anchor="middle" font-size="16" fill="#b07a8a">♡</text>
+        <text x="100" y="120" text-anchor="middle" font-size="11" fill="#b07a8a" font-family="Tajawal,sans-serif">دعوة زفاف</text>
+      </svg>
+      <div class="tap">✦ اضغط لفتح الدعوة ✦</div>
+    </div>
+    <div class="main-title fi d3">بكل فرح وسرور<br><span>يُشرّفكم</span></div>
+    <div class="sub fi d3">عائلتا العروسين الكريمتان<br>بدعوتكم لحضور حفل زفاف نجليهما</div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page" id="page2">
+    <div class="orn fi">❈ ❈ ❈</div>
+    <svg class="art2 fi d1" viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="75" fill="none" stroke="#e0c8cc" stroke-width="0.5"/>
+      <circle cx="80" cy="80" r="60" fill="none" stroke="#c9a0b0" stroke-width="0.5"/>
+      <circle cx="80" cy="80" r="44" fill="#fdf5f7" stroke="#b07a8a" stroke-width="0.8"/>
+      <text x="80" y="70" text-anchor="middle" font-family="Amiri,serif" font-size="12" fill="#7a5c6a">عروس</text>
+      <text x="80" y="90" text-anchor="middle" font-size="18" fill="#b07a8a">♡</text>
+      <text x="80" y="108" text-anchor="middle" font-family="Amiri,serif" font-size="12" fill="#7a5c6a">عريس</text>
+      <text x="80" y="18" text-anchor="middle" font-size="9" fill="#c9a0b0">✦</text>
+      <text x="138" y="84" text-anchor="middle" font-size="9" fill="#c9a0b0">✦</text>
+      <text x="22" y="84" text-anchor="middle" font-size="9" fill="#c9a0b0">✦</text>
+      <text x="80" y="150" text-anchor="middle" font-size="9" fill="#c9a0b0">✦</text>
+    </svg>
+    <div class="div fi d1"><div class="dl"></div><div class="dg"></div><div class="dl"></div></div>
+    <div class="couple fi d2">
+      <span>رافت زين العابدين</span>
+    </div>
+    <div style="font-size:1.4rem;color:#b07a8a;margin:4px 0;font-family:'Amiri',serif;" class="fi d2">&amp;</div>
+    <div class="couple fi d2">
+      <span>نيرمين دياب</span>
+    </div>
+    <div class="div fi d3"><div class="dl"></div><div class="dg"></div><div class="dl"></div></div>
+    <div class="families fi d3">
+      <strong>آل زين العابدين</strong> الكرام &nbsp;✦&nbsp; <strong>آل دياب</strong> الكرام
+    </div>
+    <div class="dots fi d4">
+      <div class="dot" onclick="goTo(1)"></div><div class="dot active"></div><div class="dot" onclick="goTo(3)"></div><div class="dot" onclick="goTo(4)"></div>
+    </div>
+    <button class="obtn fi d4" onclick="next()">تفاصيل الحفل ←</button>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="page" id="page3">
+    <div class="orn fi">✦ تفاصيل الحفل ✦</div>
+    <div class="div fi d1"><div class="dl"></div><div class="dg"></div><div class="dl"></div></div>
+    <div class="crow fi d1">
+      <div class="cbox"><span class="cnum" id="cd">00</span><div class="clbl">يوم</div></div>
+      <div class="cbox"><span class="cnum" id="ch">00</span><div class="clbl">ساعة</div></div>
+      <div class="cbox"><span class="cnum" id="cm">00</span><div class="clbl">دقيقة</div></div>
+      <div class="cbox"><span class="cnum" id="cs">00</span><div class="clbl">ثانية</div></div>
+    </div>
+    <div class="igrid fi d2">
+      <div class="icard">
+        <div class="iico">📅</div>
+        <div class="ilbl">اليوم</div>
+        <div class="ival">السبت<br><small>يوليو ٢٠٢٥</small></div>
+      </div>
+      <div class="icard">
+        <div class="iico">🕓</div>
+        <div class="ilbl">الوقت</div>
+        <div class="ival">٤:٠٠ عصراً<br><small>وما بعدها</small></div>
+      </div>
+      <div class="icard" style="grid-column:span 2">
+        <div class="iico">🏛️</div>
+        <div class="ilbl">القاعة</div>
+        <div class="ival">قاعة دمشق<br><small>ملاحظة: يرجى التأكد من العنوان</small></div>
+      </div>
+    </div>
+    <div class="lmap fi d3" onclick="openLink('https://maps.google.com/?q=قاعة+دمشق')">
+      <span style="font-size:28px">📍</span>
+      <span style="font-size:12px;color:#9a8a7a">اضغط لفتح الموقع على خرائط Google</span>
+    </div>
+    <div class="dots fi d4">
+      <div class="dot" onclick="goTo(1)"></div><div class="dot" onclick="goTo(2)"></div><div class="dot active"></div><div class="dot" onclick="goTo(4)"></div>
+    </div>
+    <button class="obtn fi d4" onclick="next()">تأكيد الحضور ←</button>
+  </div>
+
+  <!-- PAGE 4 -->
+  <div class="page" id="page4">
+    <div class="orn fi">✦ تأكيد الحضور ✦</div>
+    <div class="div fi d1"><div class="dl"></div><div class="dg"></div><div class="dl"></div></div>
+    <div class="sub fi d1">يسعدنا معرفة تواجدكم الكريم<br>لنتمكن من الاستعداد لاستقبالكم بأحسن صورة</div>
+    <div class="rsvp-sec fi d2">
+      <div id="rf">
+        <div class="rt">هل ستحضر؟</div>
+        <div class="rb">
+          <button class="rbtn sel" id="bY" onclick="selR('yes')">✓ نعم، سأحضر</button>
+          <button class="rbtn" id="bN" onclick="selR('no')">✗ لن أتمكن</button>
+        </div>
+        <input class="ninp" type="text" id="gn" placeholder="اسمك الكريم"/>
+        <input class="ninp" type="text" id="gc" placeholder="عدد الحضور (أنت + المرافقين)"/>
+        <button class="sbtn" onclick="doRsvp()">إرسال التأكيد ✦</button>
+      </div>
+      <div class="ta" id="ta">
+        <div class="tico" id="tico">🎊</div>
+        <div class="ttx" id="ttx">شكراً لتأكيدك!</div>
+        <div class="tsb" id="tsb">سيسعدنا وجودك في هذا اليوم الجميل</div>
+      </div>
+    </div>
+    <div class="dots fi d4">
+      <div class="dot" onclick="goTo(1)"></div><div class="dot" onclick="goTo(2)"></div><div class="dot" onclick="goTo(3)"></div><div class="dot active"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+let cur=1, rc='yes';
+const WD = new Date('2025-07-19T16:00:00');
+
+function goTo(n){
+  document.getElementById('page'+cur).classList.remove('active');
+  cur=n;
+  const pg=document.getElementById('page'+n);
+  pg.classList.add('active');
+  pg.querySelectorAll('.fi').forEach(el=>{el.style.animation='none';el.offsetHeight;el.style.animation='';});
+  updateDots();
+}
+function updateDots(){
+  document.querySelectorAll('.dots').forEach(group=>{
+    group.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i+1===cur));
+  });
+}
+function next(){if(cur<4)goTo(cur+1);}
+function openEnv(){
+  const e=document.querySelector('.env-svg');
+  e.style.transform='scale(1.06) rotateX(10deg)';
+  e.style.opacity='0.4';
+  setTimeout(()=>goTo(2),320);
+}
+function selR(v){
+  rc=v;
+  document.getElementById('bY').classList.toggle('sel',v==='yes');
+  document.getElementById('bN').classList.toggle('sel',v==='no');
+}
+function doRsvp(){
+  if(!document.getElementById('gn').value.trim()){document.getElementById('gn').focus();return;}
+  document.getElementById('rf').style.display='none';
+  const ta=document.getElementById('ta');ta.classList.add('show');
+  if(rc==='no'){
+    document.getElementById('tico').textContent='💌';
+    document.getElementById('ttx').textContent='شكراً لردك';
+    document.getElementById('tsb').textContent='نتمنى أن تكون بخير ونفتقد حضورك';
+  }
+  spawnPetals();
+}
+function spawnPetals(){
+  const c=document.getElementById('fh');
+  ['♡','✦','✿','❋','◇'].forEach((sym,si)=>{
+    for(let i=0;i<4;i++){
+      const h=document.createElement('div');
+      h.className='fheart';
+      h.textContent=sym;
+      h.style.cssText=`left:${Math.random()*100}%;animation-duration:${4+Math.random()*3}s;animation-delay:${si*0.2+Math.random()*1}s;color:#b07a8a`;
+      c.appendChild(h);setTimeout(()=>h.remove(),8000);
+    }
+  });
+}
+function tick(){
+  const now=new Date();let diff=WD-now;if(diff<0)diff=0;
+  const f=n=>String(Math.floor(n)).padStart(2,'0');
+  document.getElementById('cd').textContent=f(diff/86400000);
+  document.getElementById('ch').textContent=f((diff%86400000)/3600000);
+  document.getElementById('cm').textContent=f((diff%3600000)/60000);
+  document.getElementById('cs').textContent=f((diff%60000)/1000);
+}
+setInterval(tick,1000);tick();
+
+const canvas=document.getElementById('pc');
+const ctx=canvas.getContext('2d');
+let petals=[];
+function resize(){canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight||600;}
+function initP(){
+  resize();
+  petals=Array.from({length:22},()=>({
+    x:Math.random()*canvas.width,y:Math.random()*canvas.height,
+    r:2+Math.random()*4,vx:(Math.random()-.5)*.35,vy:.3+Math.random()*.5,
+    alpha:.12+Math.random()*.25,rot:Math.random()*360,vr:(Math.random()-.5)*1.5,
+    color:['#e8c0c8','#c9a0b0','#d4b8c0','#f0d8dc'][Math.floor(Math.random()*4)]
+  }));
+}
+function animP(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  petals.forEach(p=>{
+    ctx.save();ctx.globalAlpha=p.alpha;ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);
+    ctx.fillStyle=p.color;ctx.beginPath();ctx.ellipse(0,0,p.r,p.r*.5,0,0,Math.PI*2);ctx.fill();ctx.restore();
+    p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
+    if(p.y>canvas.height+10){p.y=-10;p.x=Math.random()*canvas.width;}
+    if(p.x<-10||p.x>canvas.width+10)p.vx*=-1;
+  });
+  requestAnimationFrame(animP);
+}
+window.addEventListener('resize',resize);
+initP();animP();
+</script>
